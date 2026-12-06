@@ -1,0 +1,126 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "410f0b81-4447-4891-9c48-57df42debc1f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2.15.0+cpu\n"
+     ]
+    }
+   ],
+   "source": [
+    "import torch\n",
+    "print (torch.__version__)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "4fe7335e-51fa-48dc-b1d7-8c2ec51ef7e8",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "words=open('names.txt','r').read().splitlines()\n",
+    "chars=sorted(list(set(''.join(words))))\n",
+    "stoi={s:i+1 for i,s in enumerate (chars)}\n",
+    "stoi['.']=0\n",
+    "itos={i:s for s,i in stoi.items()}"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "1ab9ac7f-ba6f-409d-bba4-5dbdee209c91",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "26\n",
+      "1 26 0\n"
+     ]
+    }
+   ],
+   "source": [
+    "import torch \n",
+    "N=torch.zeros ((27,27),dtype=torch.int32)\n",
+    "for w in words:\n",
+    "    chs=['.']+list(w)+['.']\n",
+    "    for ch1, ch2 in zip(chs,chs[1:]):\n",
+    "        N[stoi[ch1],stoi[ch2]]+=1\n",
+    "P=(N+1).float()\n",
+    "P/=P.sum(1,keepdim=True)\n",
+    "print (len(chars))\n",
+    "print(stoi['a'], stoi['z'], stoi['.'])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "f4900f78-48ea-4c48-a883-70d958059b1d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "32033\n",
+      "tensor(32033)\n",
+      "tensor(32033)\n",
+      "tensor(228146)\n",
+      "a z .\n",
+      "torch.Size([27, 27])\n",
+      "tensor(1.)\n",
+      "tensor(1.0000)\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(len(words))\n",
+    "print(N[0].sum())\n",
+    "print(N[:,0].sum())\n",
+    "print(N.sum())\n",
+    "print(itos[1], itos[26], itos[0])\n",
+    "print(P.shape)\n",
+    "print(P[0].sum())\n",
+    "print(P[5].sum())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cf2d8037-0ca3-49cc-a9b1-8d2eb49a0163",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
